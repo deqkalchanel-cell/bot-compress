@@ -16,10 +16,11 @@ async function startBot() {
     sock.ev.on('creds.update', saveCreds);
 
     if (!sock.authState.creds.registered) {
-        setTimeout(async () => {
+        setTimeout(async () => {try {
             const number = process.env.BOT_NUMBER;
             const code = await sock.requestPairingCode(number);
             console.log('KOD PAIRING KAMU: ' + code);
+            `} catch (e) { console.log('Pairing kena limit: ' + e.message); }`
         }, 3000);
     }
 
