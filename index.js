@@ -44,7 +44,7 @@ async function startBot() {
             ffmpeg('input.mp4')
                 .videoCodec('libx264')
                 .size('?x1080')
-                .outputOptions(['-crf 28', '-preset medium'])
+                .outputOptions(['-crf 28', '-preset ultrafast'])
                 .audioCodec('aac').audioBitrate('128k')
                 .save('output.mp4')
                 .on('end', async () => {
