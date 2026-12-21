@@ -42,7 +42,7 @@ async function startBot() {
             const buffer = await downloadMediaMessage(msg, 'buffer', {});
             fs.writeFileSync('input.mp4', buffer);
             ffmpeg('input.mp4')
-                .videoCodec('libx265')
+                .videoCodec('libx264')
                 .size('?x1080')
                 .outputOptions(['-crf 28', '-preset medium'])
                 .audioCodec('aac').audioBitrate('128k')
