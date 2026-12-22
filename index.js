@@ -44,16 +44,14 @@ async function startBot() {
             fs.writeFileSync('input.mp4', buffer);
             ffmpeg('input.mp4')
                 .videoCodec('libx264')
-                .size('?x1080')
-                .outputOptions(['-crf 28', '-preset ultrafast'])
+                .outputOptions(['-crf 20', '-preset veryfast', '-pix_fmt yuv420p'])
                 .audioCodec('aac').audioBitrate('128k')
                 .save('output.mp4')
                 .on('end', async () => {
                     await sock.sendMessage(jid, {
-                        document: fs.readFileSync('output.mp4'),
+                        video: fs.readFileSync('output.mp4'),
                         mimetype: 'video/mp4',
-                        fileName: 'compressed_1080p.mp4',
-                        caption: 'Siap! Ni versi compress 1080p'
+                        caption: 'Siap!'
                     });
                 })
                 .on('error', async () => {
