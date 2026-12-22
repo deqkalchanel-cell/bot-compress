@@ -44,7 +44,7 @@ async function startBot() {
             fs.writeFileSync('input.mp4', buffer);
             ffmpeg('input.mp4')
                 .videoCodec('libx264')
-                .outputOptions(['-crf 20', '-preset veryfast', '-pix_fmt yuv420p'])
+                .outputOptions(['-crf 20', '-preset ultrafast', '-threads 1', '-pix_fmt yuv420p'])
                 .audioCodec('aac').audioBitrate('128k')
                 .save('output.mp4')
                 .on('end', async () => {
